@@ -1,277 +1,333 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Finds — Geovany Ocasio</title>
+  <meta name="theme-color" content="#f7f2e9">
+  <meta name="description" content="Daily Finds: descubre productos prácticos de tecnología, cocina, hogar y estilo.">
+  <title>Daily Finds | Hallazgos para tu día a día</title>
   <style>
     :root {
-      --bg-color: #fdf8f2;
-      --card-bg: #ffffff;
-      --text-main: #2c221e;
-      --text-muted: #5c4d46;
-      --gold-primary: #c58f36;
-      --gold-hover: #a67423;
-      --gold-light: #f6ebd8;
-      --border-color: #eadbc8;
+      --cream: #f7f2e9;
+      --white: #fffdf9;
+      --gold: #b18a4a;
+      --dark: #29251f;
+      --muted: #756e63;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--cream);
       line-height: 1.6;
-      font-size: 18px;
     }
 
-    .affiliate-banner {
-      background-color: var(--gold-light);
-      color: var(--text-main);
-      text-align: center;
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    a { color: inherit; text-decoration: none; }
 
     header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--white);
+      border-bottom: 1px solid #e9dfce;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .header-link {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .hero {
       text-align: center;
-      padding: 48px 20px 36px;
+      padding: 90px 20px 85px;
+      background: linear-gradient(135deg, #fffdf9, #eee3d0);
     }
 
-    header h1 {
-      font-size: 3rem;
-      color: var(--gold-primary);
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
-    header p {
-      font-size: 1.3rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.12;
+      margin: 18px auto;
+      max-width: 760px;
     }
 
-    .btn-primary {
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .button {
       display: inline-block;
-      background-color: var(--gold-primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.15rem;
-      padding: 16px 32px;
-      border-radius: 50px;
-      box-shadow: 0 4px 12px rgba(197, 143, 54, 0.3);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      background: var(--gold);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: background .2s, transform .2s;
     }
 
-    .btn-primary:hover {
-      background-color: var(--gold-hover);
+    .button:hover {
+      background: #92703c;
       transform: translateY(-2px);
     }
 
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      margin: 32px 0 24px;
-      color: var(--text-main);
+    .section {
+      padding: 65px 7%;
+      max-width: 1200px;
+      margin: auto;
     }
 
-    .grid {
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .categories {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      margin-bottom: 48px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-    }
-
-    .card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 12px;
-      color: var(--text-main);
-    }
-
-    .card p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      font-size: 1.05rem;
-    }
-
-    .btn-card {
-      display: block;
+    .category {
+      padding: 30px 15px;
       text-align: center;
-      background-color: var(--gold-light);
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 12px 20px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-primary);
-      transition: background-color 0.2s ease, color 0.2s ease;
+      background: var(--white);
+      border: 1px solid #e9dfce;
+      border-radius: 8px;
     }
 
-    .btn-card:hover {
-      background-color: var(--gold-primary);
-      color: #ffffff;
+    .category .symbol {
+      font-size: 34px;
+      margin-bottom: 8px;
     }
 
-    .social-section {
+    .category h3 {
+      font-family: Georgia, serif;
+      margin: 5px 0;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid #e9dfce;
+      border-radius: 8px;
       text-align: center;
-      padding: 20px 0 56px;
     }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+    .product-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
     }
 
-    .btn-social {
-      background-color: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+    .product h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      margin: 8px 0;
     }
 
-    .btn-social:hover {
-      border-color: var(--gold-primary);
-      background-color: var(--gold-light);
+    .product p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .about {
+      background: #eee3d0;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .about h2 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+    }
+
+    .about p {
+      max-width: 620px;
+      margin: auto;
+      color: #62594d;
     }
 
     footer {
-      background-color: var(--gold-light);
-      border-top: 1px solid var(--border-color);
+      background: #29251f;
+      color: #eee6d9;
       text-align: center;
-      padding: 32px 20px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      padding: 28px 18px;
+      font-size: 13px;
     }
 
-    footer p + p {
-      margin-top: 10px;
-      font-size: 0.85rem;
-    }
+    footer p { margin: 7px auto; }
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2.4rem;
-      }
-      header p {
-        font-size: 1.15rem;
-      }
+    @media (max-width: 650px) {
+      header { padding: 18px 5%; }
+      .logo { font-size: 22px; }
+      .header-link { font-size: 12px; }
+      .hero { padding: 65px 20px; }
+      .categories { grid-template-columns: 1fr; }
+      .products { grid-template-columns: 1fr; }
+      .section { padding: 48px 5%; }
     }
   </style>
 </head>
 <body>
 
-  <div class="affiliate-banner">
-    #Publicidad — Enlace de afiliado: como asociado de Amazon, gano con compras que califiquen.
-  </div>
+  <header>
+    <a class="logo" href="#">Daily <span>Finds</span></a>
+    <a class="header-link"
+       href="https://www.amazon.com/shop/influencer-b0a31475"
+       target="_blank" rel="noopener noreferrer">
+      VISITAR MI TIENDA ↗
+    </a>
+  </header>
 
-  <div class="container">
-    <header>
-      <h1>Daily Finds</h1>
-      <p>Hallazgos útiles para cada día</p>
-      <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-primary">
-        Ver mi tienda Daily Finds
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Descubre · Explora · Encuentra</div>
+      <h1>Pequeños hallazgos.<br>Grandes ideas.</h1>
+      <p>
+        Una selección de productos prácticos y especiales
+        para hacer tu día a día más fácil.
+        Tecnología, cocina, hogar y mucho más.
+      </p>
+      <a class="button"
+         href="https://www.amazon.com/shop/influencer-b0a31475"
+         target="_blank" rel="noopener noreferrer">
+        EXPLORAR MI ESCAPARATE
       </a>
-    </header>
+    </section>
 
-    <main>
-      <h2 class="section-title">Mis Favoritos</h2>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>Crocs Classic Clog</h3>
-            <p>Comodidad ligera y versátil para el uso diario, fáciles de limpiar y perfectos para cualquier momento en casa o fuera.</p>
-          </div>
-          <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-card">
-            Ver en mi tienda
-          </a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Keurig K-Elite</h3>
-            <p>Cafetera de una sola porción con control de temperatura y opción de café helado para disfrutar tu taza ideal en minutos.</p>
-          </div>
-          <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-card">
-            Ver en mi tienda
-          </a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>DJI Osmo Pocket 3</h3>
-            <p>Cámara de bolsillo con estabilizador integrado para grabar videos fluidos y nítidos con calidad profesional donde vayas.</p>
-          </div>
-          <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-card">
-            Ver en mi tienda
-          </a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Bose QuietComfort Ultra</h3>
-            <p>Auriculares inalámbricos con cancelación de ruido de primer nivel y sonido envolvente para trabajar, viajar o relajarte.</p>
-          </div>
-          <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-card">
-            Ver en mi tienda
-          </a>
-        </article>
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Encuentra tu inspiración</div>
+        <h2>Explora categorías</h2>
+        <p>Ideas seleccionadas para diferentes momentos de tu vida.</p>
       </div>
 
-      <section class="social-section">
-        <h2 class="section-title">Sígueme</h2>
-        <div class="social-links">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn-social">
-            Instagram @geovanyocasio8501
-          </a>
-          <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="btn-social">
-            Pinterest @geovanyocasio9
-          </a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-social">
-            TikTok @geovany.ocasio
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn-social">
-            YouTube Mundo Digital y Curioso
-          </a>
+      <div class="categories">
+        <div class="category">
+          <div class="symbol">⌘</div>
+          <h3>Tecnología</h3>
+          <p>Gadgets y accesorios.</p>
         </div>
-      </section>
-    </main>
-  </div>
+        <div class="category">
+          <div class="symbol">☕</div>
+          <h3>Cocina y hogar</h3>
+          <p>Practicidad para cada día.</p>
+        </div>
+        <div class="category">
+          <div class="symbol">✧</div>
+          <h3>Estilo y accesorios</h3>
+          <p>Detalles que marcan la diferencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Selección especial</div>
+        <h2>Hallazgos destacados</h2>
+        <p>Descubre más detalles y productos en mi escaparate.</p>
+      </div>
+
+      <div class="products">
+        <article class="product">
+          <div class="product-icon">👟</div>
+          <h3>Crocs Classic Clog</h3>
+          <p>Comodidad y estilo para todos los días.</p>
+          <a class="button"
+             href="https://www.amazon.com/shop/influencer-b0a31475"
+             target="_blank" rel="noopener noreferrer">VER EN AMAZON</a>
+        </article>
+
+        <article class="product">
+          <div class="product-icon">☕</div>
+          <h3>Keurig K-Elite</h3>
+          <p>Una experiencia práctica para disfrutar del café.</p>
+          <a class="button"
+             href="https://www.amazon.com/shop/influencer-b0a31475"
+             target="_blank" rel="noopener noreferrer">VER EN AMAZON</a>
+        </article>
+
+        <article class="product">
+          <div class="product-icon">📷</div>
+          <h3>DJI Osmo Pocket 3</h3>
+          <p>Una opción para explorar la creación de contenido.</p>
+          <a class="button"
+             href="https://www.amazon.com/shop/influencer-b0a31475"
+             target="_blank" rel="noopener noreferrer">VER EN AMAZON</a>
+        </article>
+
+        <article class="product">
+          <div class="product-icon">🎧</div>
+          <h3>Bose QuietComfort Ultra</h3>
+          <p>Descubre opciones de audio y accesorios.</p>
+          <a class="button"
+             href="https://www.amazon.com/shop/influencer-b0a31475"
+             target="_blank" rel="noopener noreferrer">VER EN AMAZON</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="eyebrow">Daily Finds</div>
+      <h2>Lo útil también puede ser especial.</h2>
+      <p>
+        Este espacio reúne ideas, productos y hallazgos
+        pensados para inspirarte. Explora el escaparate
+        y encuentra tus próximos favoritos.
+      </p>
+      <br>
+      <a class="button"
+         href="https://www.amazon.com/shop/influencer-b0a31475"
+         target="_blank" rel="noopener noreferrer">
+        DESCUBRIR MÁS
+      </a>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2026 Geovany Ocasio — Daily Finds</p>
-    <p>#Publicidad — Enlace de afiliado: como asociado de Amazon, gano con compras que califiquen.</p>
+    <p><strong>Daily Finds</strong></p>
+    <p>Publicidad: como asociado de Amazon, gano con las compras que califican.</p>
+    <p>© 2026 Daily Finds. Todos los derechos reservados.</p>
   </footer>
 
 </body>
